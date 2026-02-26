@@ -24,5 +24,17 @@ public class Main {
         wallE.transferPower(terminator, 44.0f);
         System.out.println("Wall-E: " + wallE.getBatteryPower());
         System.out.println("Terminator: " + terminator.getBatteryPower());
+
+        System.out.println(terminator.getBuildYear());
+        int terminatorBuildYear = terminator.getBuildYear();
+        //System.out.println(terminator.buildYear);   // schlechte Praxis
+        // bei public attributen können wir von außen den Wert ändern
+        // ohne dass man es mitbekommt
+        //terminator.buildYear = 2050;
+        //System.out.println(terminator.buildYear);
+
+        terminator.setName("Terminator2");
+        System.out.println(terminator.getName());
+        terminator.setBatteryPower(-17.0f);
     }
 }

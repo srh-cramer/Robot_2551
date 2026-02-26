@@ -1,5 +1,6 @@
 public class Robot {
     private String name;
+    //public int buildYear;   //schlechte Praxis
     private int buildYear;
     private int height;
     private String color;
@@ -32,11 +33,39 @@ public class Robot {
     }
 
     public float getBatteryPower(){
-        return batteryPower;
+        return this.batteryPower;
+    }
+
+    public void setBatteryPower(float batteryPower){
+        if (batteryPower > 0.0){
+            this.batteryPower = batteryPower;
+        }
+        // TODO: wenn batteryPower unter 0, Fehler erzeugen
+        System.err.println("BatteryPower must be greater than 0.");
     }
 
     public String getName(){
-        return name;
+        return this.name;
+    }
+
+    public void setName(String name){
+        this.name = name;
+    }
+
+    public int getBuildYear() {
+        return buildYear;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color){
+        this.color = color;
     }
 
     public void transferPower(Robot target, float energyAmount){
