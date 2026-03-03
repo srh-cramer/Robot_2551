@@ -14,7 +14,6 @@ public class Robot {
         this.batteryPower = 100.00f;
     }
 
-    //hier mehr Methoden
     public void sayName(){
         System.out.println("Hallo, mein Name ist " + this.name + "!");
     }
@@ -49,6 +48,11 @@ public class Robot {
     }
 
     public void setName(String name){
+        if (name == null || name.isEmpty()){
+            //System.err.println("Name can not be empty!");
+            // Besser: hier mit Exceptions arbeiten!
+            throw new IllegalArgumentException("Name can not be empty");
+        }
         this.name = name;
     }
 
@@ -60,11 +64,37 @@ public class Robot {
         return height;
     }
 
+//    public void setHeight(int height){
+//        if (height > 0){
+//            this.height = height;
+//        } else {
+//            System.err.println("Height has to be greater than 0.");
+//        }
+//    }
+
+    public void setHeight(int height){
+        if (height < 0){
+            System.err.println("Height has to be greater than 0.");
+            return;
+        }
+        if (height > 1000){
+            System.err.println("Robot does not fit through door!");
+            return;
+        }
+        this.height = height;
+    }
+
     public String getColor() {
         return color;
     }
 
     public void setColor(String color){
+        if (color.equalsIgnoreCase("black") ||
+        color.equalsIgnoreCase("white") ||
+        color.equalsIgnoreCase("grey")){
+            System.err.println("Color can not be boring.");
+            return;
+        }
         this.color = color;
     }
 

@@ -36,5 +36,18 @@ public class Main {
         terminator.setName("Terminator2");
         System.out.println(terminator.getName());
         terminator.setBatteryPower(-17.0f);
+
+        wallE.setColor("Black");
+        wallE.setColor("pink");
+        System.out.println(wallE.getColor());
+
+        // Versuche Namensänderung, fange Fehlerfall ab:
+        try {
+            wallE.setName(null);
+        } catch (IllegalArgumentException e){
+            System.out.println("Fehler beim Ändern des Namens: " + e.getMessage());
+        }
+
+        System.out.println(wallE.getName());
     }
 }
