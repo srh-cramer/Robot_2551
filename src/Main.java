@@ -49,5 +49,9 @@ public class Main {
         }
 
         System.out.println(wallE.getName());
+
+        Robot optimusPrime = new Robot("Optimus Prime", 300, "blue", 1000);
+        System.out.println(optimusPrime.add(4.2, 4.9));
+        System.out.println(optimusPrime.add(5,7.2, 3));
     }
 }

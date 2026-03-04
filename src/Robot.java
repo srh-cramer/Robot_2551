@@ -14,6 +14,14 @@ public class Robot {
         this.batteryPower = 100.00f;
     }
 
+    public Robot(String name, int newHeight, String newColor, int batteryPower){
+        this.name = name;
+        this.height = newHeight;
+        this.buildYear = 2026;
+        this.color = newColor;
+        this.batteryPower = batteryPower;
+    }
+
     public void sayName(){
         System.out.println("Hallo, mein Name ist " + this.name + "!");
     }
@@ -23,6 +31,19 @@ public class Robot {
         this.losePower(1);
         return result;
     }
+
+    public double add(double a, double b){
+        double result = a + b;
+        this.losePower(1);
+        return result;
+    }
+
+    public double add(double a, double b, double c){
+        double result = a + b + c;
+        this.losePower(2);
+        return result;
+    }
+
 
     public float losePower(int amount){
         this.batteryPower -= amount;
